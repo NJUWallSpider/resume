@@ -36,6 +36,7 @@
 
 \RequirePackage{titlesec}
 \RequirePackage{enumitem}
+\RequirePackage{hyperref}
 \setlist{noitemsep} % removes spacing from items but leaves space around the whole list
 %\setlist{nosep} % removes all vertical spacing within and around the list
 \setlist[itemize]{topsep=0.25em, leftmargin=1.5pc}
@@ -71,15 +72,18 @@
   \vspace{1.2ex}
 }
 
-\newcommand{\contactInfo}[4]{
-  \centerline{\sffamily\large{\ {#1} \textperiodcentered\ \ {#2}}
-    \ifthenelse{\isempty{#3}}%
-      { } % if {#3} is empty
-      {\textperiodcentered\ \ {#3} } % homepage, no space before \text...
-    \ifthenelse{\isempty{#4}}%
-      { } % if {#3} is empty
-      {\textperiodcentered\ \ {#4} }
-  }
+\newcommand{\contactInfo}[5]{
+  \begin{center}
+    \sffamily
+    % 第一行：通信地址
+    {通信地址：#1} \\[0.3em]
+
+    % 第二行：电话 + 出生年月
+    {联系电话：#2 \quad 出生年月：#3} \\[0.3em]
+
+    % 第三行：Email + GitHub（带超链接）
+    \href{mailto:#4}{E-mail：#4} \quad \href{https://github.com/#5}{GitHub: #5}
+  \end{center}
   \vspace{0.7ex}
 }
 
